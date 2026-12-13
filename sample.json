@@ -1,0 +1,14 @@
+[
+  {
+    "file": "demo1.py",
+    "source": "result = eval(user_input)"
+  },
+  {
+    "file": "demo2.py",
+    "source": "import subprocess\nsubprocess.run(command, shell=True)"
+  },
+  {
+    "file": "demo3.py",
+    "source": "result = 2 + 3"
+  }
+]
