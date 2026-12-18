@@ -16,9 +16,9 @@ def analyze(snippets):
         except SyntaxError as exc:
             findings.append({"file":snippet["file"],"line":exc.lineno,"rule":"parse_error"})
             continue
-        for node in ast.walk(tree):
-            if not isinstance(node, ast.Call):
-                continue
+        calls = sorted((n for n in ast.walk(tree) if isinstance(n, ast.Call)),
+                       key=lambda n: (n.lineno, n.col_offset))
+        for node in calls:
             target = name(node.func)
             rule = None
             if target in {"eval","exec","pickle.loads","pickle.load"}:
